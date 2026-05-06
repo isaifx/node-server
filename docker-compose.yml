@@ -1,0 +1,14 @@
+version: "3.8"
+services:
+        node-image:
+                container_name: node-alpine-image
+                image: node:alpine
+                build: .
+                ports:
+                        - "3000:3000"
+                #Here we are adding the volume
+                volumes:
+                        - .:/app
+                        - /app/node_modules
+                environment:
+                        - NODE_ENV=production
